@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="n8n-nodes-minimax-h4 by BeatAPI" width="100%" />
+</p>
+
 # n8n-nodes-minimax-h4 — MiniMax H4 / Hailuo 4 n8n Community Node (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/n8n-nodes-minimax-h4/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/n8n-nodes-minimax-h4/actions/workflows/ci.yml)
@@ -22,7 +26,7 @@ flowchart LR
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=minimax-h3"| D["POST /v1/videos/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -61,6 +65,23 @@ npm install /path/to/n8n-nodes-minimax-h4
 ## Ready-to-Import n8n Workflow
 
 Import [`workflows/quickstart-workflow.json`](workflows/quickstart-workflow.json) directly inside n8n (**Workflows → Import from File**), select your **BeatAPI API** credential, and click **Execute Workflow**.
+
+## Production Prompt & Workflow Cookbook (MiniMax H3 / H4 Watchlist)
+
+Live `minimax-h3` is BeatAPI's **highest-margin high-volume video engine**, starting at **$0.02/sec (480p)** and scaling to native **2K ($0.05/sec)**:
+
+### Recipe 1: Ultra-Low-Cost Social & Ad Variant Scaling
+- Generate 10 distinct 8-second creative hooks at 768p (**$0.24 each / $2.40 total**):
+  > *"Fast-paced tabletop commercial shot of sparkling yuzu tonic pouring over crystal ice cubes in sunlit glassware, crisp fizz and upbeat motion blur."*
+
+### Recipe 2: Native 2K Hero Shots (15s Ceiling)
+- Keep `duration <= 15` when selecting `resolution: "2K"` (**$0.05/sec**, `$0.40` per 8s clip):
+  > *"Aerial twilight orbit around a glass Nordic cabin glowing warmly amidst snow-covered pines, subtle aurora shimmer overhead, 2K sharp micro-detail."*
+
+### Recipe 3: Tiered Model Selection Across the H3 Family
+- `minimax-h3-fast`: fastest turnaround for interactive apps & chatbots.
+- `minimax-h3` / `minimax-h3-normal`: balanced daily production default.
+- `minimax-h3-max`: highest cinematic detail for flagship brand deliverables.
 
 ## Why Use BeatAPI for MiniMax H4?
 
