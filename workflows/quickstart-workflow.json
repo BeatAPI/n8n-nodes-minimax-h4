@@ -1,0 +1,58 @@
+{
+  "name": "BeatAPI MiniMax H4 Quickstart",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "10000000-0000-4000-8000-000000000001",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "generate",
+        "model": "minimax-h3",
+        "prompt": "Golden-hour drone tracking shot over sunlit coastal cliffs with realistic ocean sound.",
+        "resolution": "768p",
+        "aspectRatio": "16:9",
+        "duration": 5,
+        "waitUntilDone": true
+      },
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "BeatAPI MiniMax H4",
+      "type": "n8n-nodes-minimax-h4.n8nnodesminimaxh4",
+      "typeVersion": 1,
+      "position": [
+        520,
+        300
+      ],
+      "credentials": {
+        "beatApiApi": {
+          "id": "REPLACE_WITH_YOUR_BEATAPI_CREDENTIAL_ID",
+          "name": "BeatAPI API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "BeatAPI MiniMax H4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
