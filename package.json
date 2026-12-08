@@ -1,0 +1,47 @@
+{
+  "name": "n8n-nodes-minimax-h4",
+  "version": "1.0.0",
+  "description": "n8n community node for MiniMax H4 via BeatAPI (minimax-h3): MiniMax H4 watchlist integration running today on BeatAPI live MiniMax H3 (4–30s up to 2K, multimodal references, from $0.02/sec).",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "minimax-h4",
+    "minimax-h4-api",
+    "minimax-h3",
+    "hailuo-ai",
+    "ai-video-generation",
+    "text-to-video",
+    "beatapi"
+  ],
+  "license": "MIT",
+  "homepage": "https://beatapi.io/minimax-h3-api",
+  "author": {
+    "name": "BeatAPI",
+    "email": "support@beatapi.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/n8n-nodes-minimax-h4.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/BeatApiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/BeatApiMiniMaxH4/BeatApiMiniMaxH4.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.8.2"
+  }
+}
