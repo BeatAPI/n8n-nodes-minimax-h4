@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-minimax-h4",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "n8n community node for MiniMax H4 via BeatAPI (minimax-h3): MiniMax H4 watchlist integration running today on BeatAPI live MiniMax H3 (4–30s up to 2K, multimodal references, from $0.02/sec).",
   "keywords": [
     "minimax-h4",
@@ -55,5 +55,8 @@
     "@types/node": "^22.15.0",
     "n8n-workflow": "^1.82.0",
     "typescript": "^5.8.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
