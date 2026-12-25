@@ -3,14 +3,14 @@ import type { IDataObject, IExecuteFunctions, INodeExecutionData, INodeType, INo
 
 export class BeatApiMiniMaxH4 implements INodeType {
   description: INodeTypeDescription = {
-    displayName: 'BeatAPI MiniMax H4',
+    displayName: 'BeatAPI MiniMax H3 (H4 preview)',
     name: 'n8nnodesminimaxh4',
     icon: 'file:beatapi.svg',
     group: ['transform'],
     version: 1,
     subtitle: '={{$parameter["operation"]}}',
-    description: "MiniMax H4 watchlist integration running today on BeatAPI live MiniMax H3 (4–30s up to 2K, multimodal references, from $0.02/sec).",
-    defaults: { name: 'BeatAPI MiniMax H4' },
+    description: "H4 preview. Generate video with MiniMax H3.",
+    defaults: { name: 'BeatAPI MiniMax H3 (H4 preview)' },
     inputs: ['main'],
     outputs: ['main'],
     credentials: [{ name: 'beatApiApi', required: true }],
@@ -21,7 +21,7 @@ export class BeatApiMiniMaxH4 implements INodeType {
         type: 'options',
         noDataExpression: true,
         options: [
-          { name: 'Generate Video', value: 'generate', action: 'Generate video with MiniMax H4' },
+          { name: 'Generate Video', value: 'generate', action: 'Generate video with MiniMax H3' },
           
           
           { name: 'Get Task Result', value: 'getTask', action: 'Get BeatAPI task result' },
@@ -34,7 +34,7 @@ export class BeatApiMiniMaxH4 implements INodeType {
         type: 'string',
         default: "minimax-h3",
         displayOptions: { hide: { operation: ['getTask'] } },
-        description: 'Live BeatAPI model ID (supported: minimax-h3, minimax-h3-normal, minimax-h3-fast, minimax-h3-max; override when next-gen ships).',
+        description: 'Select a supported H3 model ID for this baseline.',
       },
       {
         displayName: 'Prompt',

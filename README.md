@@ -1,28 +1,20 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="n8n-nodes-minimax-h4 by BeatAPI" width="100%" />
-</p>
+# MiniMax H4 API preview · n8n workflows
 
-# n8n-nodes-minimax-h4 — MiniMax H4 / Hailuo 4 n8n Community Node (by BeatAPI)
+[MiniMax H4 API status](https://beatapi.io/minimax-h4-api) · [Prompt gallery and H3 baselines](https://github.com/BeatAPI/awesome-minimax-h4-prompts) · [API docs](https://beatapi.io/docs)
 
-[![CI](https://github.com/BeatAPI/n8n-nodes-minimax-h4/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/n8n-nodes-minimax-h4/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/BeatAPI/n8n-nodes-minimax-h4?style=flat-square&color=1258ff)](https://github.com/BeatAPI/n8n-nodes-minimax-h4/releases)
-[![Powered by BeatAPI](https://img.shields.io/badge/Powered%20by-BeatAPI-1258ff?style=flat-square)](https://beatapi.io/minimax-h3-api)
-[![n8n Community Node](https://img.shields.io/badge/n8n-Community%20Node-ff6d5a?style=flat-square)](https://github.com/BeatAPI/n8n-nodes-minimax-h4)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+![MiniMax H4 preview with H3 examples](assets/banner.svg)
 
-> **Watchlist Notice:** MiniMax has not announced a public Hailuo / MiniMax H4 video API yet. This repository ships ready-to-run BeatAPI integrations targeting live **MiniMax H3** (`minimax-h3`), **MiniMax H3 Normal** (`minimax-h3-normal`), **MiniMax H3 Fast** (`minimax-h3-fast`), and **MiniMax H3 Max** (`minimax-h3-max`), with `BEATAPI_MODEL` overridable on Day 0.
+Use n8n workflows to test a video workflow on **MiniMax H3**. Save your prompt, inputs and output so you can compare the same shot when H4 becomes available.
 
-Automate **MiniMax H4 / Hailuo 4** (`minimax-h3`) generation pipelines directly inside **n8n** with automatic `Idempotency-Key` headers, built-in asynchronous polling, a single **BeatAPI API** Bearer credential, and a ready-to-import workflow JSON template.
+**H4 is in preview.** The examples use `minimax-h3`. For base estimates use H3 without video references. Limit 2K clips to 15 seconds. All accepted inputs, media limits and cost estimates below apply to H3 only. No H4 model ID, release date or price is assumed.
 
-- **Live Model Page & Playground:** [beatapi.io/minimax-h3-api](https://beatapi.io/minimax-h3-api)
-- **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
+[Get an API key](https://beatapi.io/dashboard/apikeys) to submit a paid task. Keep credentials out of shared files.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  A["n8n Trigger & Workflow Items"] --> B["BeatAPI MiniMax H4 n8n Node"]
+  A["n8n Trigger & Workflow Items"] --> B["BeatAPI MiniMax H3 n8n Node"]
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=minimax-h3"| D["POST /v1/videos/tasks"]
@@ -69,42 +61,17 @@ npm install /path/to/n8n-nodes-minimax-h4
 
 Import [`workflows/quickstart-workflow.json`](workflows/quickstart-workflow.json) directly inside n8n (**Workflows → Import from File**), select your **BeatAPI API** credential, and click **Execute Workflow**.
 
-## Production Prompt & Workflow Cookbook (MiniMax H3 / H4 Watchlist)
+## A repeatable H3 camera test
 
-Live `minimax-h3` is BeatAPI's **highest-margin high-volume video engine**, starting at **$0.02/sec (480p)** and scaling to native **2K ($0.05/sec)**:
+Keep the subject and light fixed. Run the shot once as written, then replace the camera movement with a locked shot. Compare the reflection and the edges of the cup.
 
-### Recipe 1: Ultra-Low-Cost Social & Ad Variant Scaling
-- Generate 10 distinct 8-second creative hooks at 768p (**$0.24 each / $2.40 total**):
-  > *"Fast-paced tabletop commercial shot of sparkling yuzu tonic pouring over crystal ice cubes in sunlit glassware, crisp fizz and upbeat motion blur."*
+```text
+A white ceramic cup sits on a wet slate table by a window. A stripe of morning light crosses the handle. The camera slowly moves left as one drop slides down the cup. Keep the rim round and the handle still.
+```
 
-### Recipe 2: Native 2K Hero Shots (15s Ceiling)
-- Keep `duration <= 15` when selecting `resolution: "2K"` (**$0.05/sec**, `$0.40` per 8s clip):
-  > *"Aerial twilight orbit around a glass Nordic cabin glowing warmly amidst snow-covered pines, subtle aurora shimmer overhead, 2K sharp micro-detail."*
+## Estimate H3 costs
 
-### Recipe 3: Tiered Model Selection Across the H3 Family
-- `minimax-h3-fast`: fastest turnaround for interactive apps & chatbots.
-- `minimax-h3` / `minimax-h3-normal`: balanced daily production default.
-- `minimax-h3-max`: highest cinematic detail for flagship brand deliverables.
-
-## Why Use BeatAPI for MiniMax H4?
-
-| Capability | BeatAPI (`minimax-h3`) | Typical Third-Party Wrappers |
-| --- | --- | --- |
-| **Verified Pay-As-You-Go Rates** | 480p (minimax-h3): **$0.02**/s · 768p (minimax-h3): **$0.03**/s · 1080p (minimax-h3): **$0.047**/s | Often marked up or bundled into expiring credits |
-| **Pricing Benchmark** | Ultra-low per-second pricing starting at $0.02/s (480p) and $0.05/s (2K) with zero subscription lock-in | Opaque credit multipliers |
-| **Failed / Moderated Jobs** | **100% automatic refund** to balance | Frequently non-refundable |
-| **Idempotency & Retries** | Native `Idempotency-Key` header prevents duplicate charges | Rare or manual |
-| **Unified Multi-Model Gateway** | One Bearer key unlocks video, image, audio, and LLM routes on `api.beatapi.io` | Separate keys & schemas per vendor |
-| **Zero-Code Day-0 Upgrade** | Override `BEATAPI_MODEL` when next-gen model ID ships | Hardcoded routes require rewrites |
-
-## Verified Live BeatAPI Pricing
-
-| Tier | BeatAPI Rate | Notes |
-| --- | --- | --- |
-| `480p (minimax-h3)` | **$0.02** / second | $0.16 per 8s clip |
-| `768p (minimax-h3)` | **$0.03** / second | $0.24 per 8s clip |
-| `1080p (minimax-h3)` | **$0.047** / second | $0.376 per 8s clip |
-| `2K (minimax-h3)` | **$0.05** / second | $0.40 per 8s clip (up to 15s) |
+Check the current [H3 rate](https://beatapi.io/minimax-h3-api) for your model and resolution. Multiply that rate by the requested seconds. Local estimators use a snapshot and can drift from the live price.
 
 ## Live Gateway Contract & Practical Notes
 
@@ -131,14 +98,14 @@ Live `minimax-h3` is BeatAPI's **highest-margin high-volume video engine**, star
 
 ## Frequently Asked Questions (FAQ)
 
-### 1. Is MiniMax H4 / Hailuo 4 officially released yet?
-No. MiniMax (Hailuo AI) has not launched a confirmed public `minimax-h4` API endpoint yet. Rather than shipping fake placeholders, this n8n community node runs today against BeatAPI’s live **`minimax-h3`** production route and lets you switch on Day 0 via `BEATAPI_MODEL`.
+### 1. Can I submit an H4 task here?
+The current examples submit H3 jobs. Check [H4 availability](https://beatapi.io/minimax-h4-api) before changing the model.
 
-### 2. How much does it cost to run MiniMax H4 via BeatAPI?
-Live MiniMax H3 on BeatAPI: 480p $0.02/s ($0.16/8s) · 768p $0.03/s ($0.24/8s) · 1080p $0.047/s ($0.38/8s) · 2K $0.05/s ($0.40/8s). There is no monthly seat subscription—you only pay for succeeded output seconds.
+### 2. What does H4 cost?
+There is no H4 quote in this integration. H3 estimates cover the baseline only.
 
-### 3. How do I switch models when a new MiniMax H4 model ID launches?
-Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your n8n community node). Because BeatAPI normalizes `POST /v1/videos/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
+### 3. How should I migrate?
+Check the published model ID, supported inputs, pricing and polling contract first. Test one shot before changing a batch.
 
 ### 4. Does this support reference images, videos, audio, and watermark-free output?
 Yes. Live `minimax-h3` accepts up to **9 reference images**, **3 reference videos**, and **3 audio files** (@image1, @video1, @audio1) with resolutions up to **2K** and clean watermark-free MP4 output.
@@ -156,7 +123,7 @@ Yes. Leave **Wait Until Completed** enabled to poll `GET /v1/tasks/{task_id}` re
 - **MiniMax H3 Prompt Guide:** [beatapi.io/blog/minimax-h3-prompt-guide](https://beatapi.io/blog/minimax-h3-prompt-guide)
 - **Live BeatAPI Model Page & Playground:** [beatapi.io/minimax-h3-api](https://beatapi.io/minimax-h3-api)
 - **MiniMax H3 Max API:** [beatapi.io/minimax-h3-max-api](https://beatapi.io/minimax-h3-max-api)
-- **BeatAPI Model Directory:** [beatapi.io/models](https://beatapi.io/models)
+- **BeatAPI Model Directory:** [beatapi.io/model](https://beatapi.io/model)
 - **MCP Server (Claude / Cursor / Glama):** [BeatAPI/minimax-h4-mcp](https://github.com/BeatAPI/minimax-h4-mcp)
 - **ComfyUI Custom Nodes:** [BeatAPI/minimax-h4-comfyui](https://github.com/BeatAPI/minimax-h4-comfyui)
 - **Python / Node.js / cURL Starter Kit:** [BeatAPI/minimax-h4-api](https://github.com/BeatAPI/minimax-h4-api)

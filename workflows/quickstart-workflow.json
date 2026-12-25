@@ -1,5 +1,5 @@
 {
-  "name": "BeatAPI MiniMax H4 Quickstart",
+  "name": "BeatAPI MiniMax H3 (H4 preview) Quickstart",
   "nodes": [
     {
       "parameters": {},
@@ -23,7 +23,7 @@
         "waitUntilDone": true
       },
       "id": "10000000-0000-4000-8000-000000000002",
-      "name": "BeatAPI MiniMax H4",
+      "name": "BeatAPI MiniMax H3 (H4 preview)",
       "type": "n8n-nodes-minimax-h4.n8nnodesminimaxh4",
       "typeVersion": 1,
       "position": [
@@ -43,7 +43,7 @@
       "main": [
         [
           {
-            "node": "BeatAPI MiniMax H4",
+            "node": "BeatAPI MiniMax H3 (H4 preview)",
             "type": "main",
             "index": 0
           }

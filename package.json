@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-minimax-h4",
   "version": "1.2.0",
-  "description": "n8n community node for MiniMax H4 via BeatAPI (minimax-h3): MiniMax H4 watchlist integration running today on BeatAPI live MiniMax H3 (4–30s up to 2K, multimodal references, from $0.02/sec).",
+  "description": "MiniMax H4 API preview with n8n workflows. Run MiniMax H3 examples today and keep a baseline for future comparisons.",
   "keywords": [
     "minimax-h4",
     "minimax-h4-api",
@@ -25,7 +25,7 @@
     "workflow-automation"
   ],
   "license": "MIT",
-  "homepage": "https://beatapi.io/minimax-h3-api",
+  "homepage": "https://beatapi.io/minimax-h4-api",
   "author": {
     "name": "BeatAPI",
     "email": "support@beatapi.io"
