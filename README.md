@@ -1,12 +1,12 @@
 # MiniMax H4 API preview · n8n workflows
 
-[MiniMax H4 API status](https://beatapi.io/minimax-h4-api) · [Prompt gallery and H3 baselines](https://github.com/BeatAPI/awesome-minimax-h4-prompts) · [API docs](https://beatapi.io/docs)
+[MiniMax H4 API status](https://beatapi.io/minimax-h4-api) · [H3 prompt gallery](https://beatapi.io/minimax-h3-prompts) · [H3 API docs](https://beatapi.io/docs/api-reference/video-api/minimax-h3) · [H4 watchlist](https://beatapi.io/blog/what-is-minimax-h4)
 
 ![MiniMax H4 preview with H3 examples](assets/banner.svg)
 
-Use n8n workflows to test a video workflow on **MiniMax H3**. Save your prompt, inputs and output so you can compare the same shot when H4 becomes available.
+Import the native HTTP workflow into n8n to submit an H3 video task and poll its status. Save the input and completed clip together for comparison.
 
-**H4 is in preview.** The examples use `minimax-h3`. For base estimates use H3 without video references. Limit 2K clips to 15 seconds. All accepted inputs, media limits and cost estimates below apply to H3 only. No H4 model ID, release date or price is assumed.
+**H4 is a working name.** These examples use `minimax-h3`. All limits and estimates apply to H3 only. For base estimates, omit video references. Limit 2K clips to 15 seconds. H4 availability, model ID and pricing remain unconfirmed.
 
 [Get an API key](https://beatapi.io/dashboard/apikeys) to submit a paid task. Keep credentials out of shared files.
 
@@ -118,6 +118,7 @@ Yes. Leave **Wait Until Completed** enabled to poll `GET /v1/tasks/{task_id}` re
 
 ## Related BeatAPI Projects
 
+- [H4 prompt watchlist and H3 comparison shots](https://github.com/BeatAPI/awesome-minimax-h4-prompts) · [BeatAPI documentation](https://beatapi.io/docs)
 - **MiniMax H3 API Pricing & Provider Comparison:** [beatapi.io/blog/minimax-h3-api-pricing](https://beatapi.io/blog/minimax-h3-api-pricing)
 - **MiniMax H3 Multimodal Reference Tutorial:** [beatapi.io/blog/minimax-h3-multimodal-reference-tutorial](https://beatapi.io/blog/minimax-h3-multimodal-reference-tutorial)
 - **MiniMax H3 Prompt Guide:** [beatapi.io/blog/minimax-h3-prompt-guide](https://beatapi.io/blog/minimax-h3-prompt-guide)
